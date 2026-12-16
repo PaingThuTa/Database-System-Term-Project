@@ -6,7 +6,7 @@ const {
   hashPasswordWithDb,
   verifyPasswordWithDb,
 } = require('../users/repository');
-const { toDbRole, toClientRole } = require('../../utils/role');
+const { toClientRole } = require('../../utils/role');
 const jwt = require('../../utils/jwt');
 
 const TOKEN_EXPIRES_IN = '7d';
@@ -34,8 +34,9 @@ async function register(payload) {
   const email = String(payload.email || '').trim().toLowerCase();
   const password = String(payload.password || '');
   const fullName = String(payload.fullName || payload.name || '').trim();
-  const requestedRole = toDbRole(payload.role) || 'MEMBER';
-  const role = requestedRole === 'ADMIN' ? 'MEMBER' : requestedRole;
+  // Never take the role from the request. An admin makes a member a trainer
+  // by approving their proposal.
+  const role = 'MEMBER';
 
   if (!email || !password || !fullName) {
     throw new AppError(400, 'fullName, email, and password are required');
