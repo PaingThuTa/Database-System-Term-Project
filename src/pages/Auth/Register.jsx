@@ -29,7 +29,7 @@ const Register = () => {
       await register({
         fullName: form.name || 'Fit-Lab User',
         email: form.email,
-        password: form.password || 'Member123!',
+        password: form.password,
       })
     } catch (submitError) {
       setError(submitError.message || 'Unable to register')
@@ -58,6 +58,8 @@ const Register = () => {
             type="password"
             name="password"
             placeholder="At least 8 characters"
+            required
+            minLength={8}
             value={form.password}
             onChange={handleChange}
           />
